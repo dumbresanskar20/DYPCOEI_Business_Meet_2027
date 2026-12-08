@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-primary: #062657;
+  --color-navy-royal: #003478;
+  --color-navy-dark: #031B3E;
+  --color-gold-royal: #D4A52F;
+  --color-gold-light: #F5D477;
+  --color-ivory: #FFF9EC;
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    font-family: var(--font-sans);
+    color: #031B3E;
+    background-color: #FFF9EC;
+  }
+
+  body {
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #D4A52F;
+    outline-offset: 2px;
+  }
+}
+
+/* Coded Institutional Header — CSS gradients & shapes only (zero header-reference image) */
+.institutional-header-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 42%, rgba(11, 78, 162, 0.52) 0%, rgba(1, 38, 95, 0) 72%),
+    radial-gradient(circle at 12% 28%, rgba(20, 92, 180, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(18, 88, 174, 0.35) 0%, transparent 45%),
+    linear-gradient(180deg, #01255C 0%, #002D70 46%, #001F52 100%);
+  color: #FFFFFF;
+}
+
+.institutional-header-wave-left {
+  position: absolute;
+  top: -35%;
+  left: -10%;
+  width: 42%;
+  height: 170%;
+  border-radius: 55% 45% 60% 40%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(18, 90, 175, 0.16) 45%,
+    transparent 75%
+  );
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+
+.institutional-header-wave-right {
+  position: absolute;
+  top: -32%;
+  right: -12%;
+  width: 44%;
+  height: 170%;
+  border-radius: 45% 55% 40% 60%;
+  background: linear-gradient(
+    225deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(16, 86, 170, 0.22) 50%,
+    transparent 78%
+  );
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.institutional-header-gold-accent {
+  position: absolute;
+  right: -2%;
+  bottom: -14px;
+  width: 72px;
+  height: 32px;
+  background: linear-gradient(125deg, #E3A018 0%, #F5BD28 60%, #F5D477 100%);
+  border-radius: 80% 20% 0 0 / 100% 40% 0 0;
+  transform: rotate(-22deg);
+  opacity: 0.96;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .institutional-header-gold-accent {
+    right: -3%;
+    bottom: -22px;
+    width: 175px;
+    height: 70px;
+  }
+}
+
+.institutional-header-bottom-arch {
+  position: relative;
+  width: 108%;
+  left: -4%;
+  height: 14px;
+  margin-top: 6px;
+  background: #FFFFFF;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* White crisp halo around dark-lettered transparent PNGs while preserving original logo colors */
+.logo-outline-crisp {
+  filter: url(#logo-white-rim) drop-shadow(0 2px 6px rgba(0, 12, 34, 0.45));
+}
+
+.logo-gold-shadow {
+  filter: drop-shadow(0 2px 8px rgba(0, 12, 34, 0.6));
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print formatting for Registration Confirmation PDF export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .print-confirmation-card {
+    border: 2px solid #062657 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "business-meetup-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Business Meetup 2027 — Full-Stack MERN Registration Portal for DYPCOEI Incubation Centre in association with Tays4Business",
+  "scripts": {
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "dev": "concurrently -n SERVER,CLIENT -c blue,yellow \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "format": "prettier --write \"client/src/**/*.{ts,tsx,css}\" \"server/**/*.js\" \"tests/**/*.mjs\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright": "^1.50.1",
+    "prettier": "^3.4.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
