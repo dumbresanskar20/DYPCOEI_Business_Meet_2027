@@ -70,9 +70,9 @@ export function AdminLayout({
         />
       )}
 
-      {/* Navy Sidebar */}
+      {/* Navy Sidebar (fixed across scroll on all viewports) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r-2 border-gold-royal/50 bg-navy-dark text-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col overflow-y-auto border-r-2 border-gold-royal/50 bg-navy-dark text-white transition-transform duration-200 lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         aria-label="Admin Navigation Sidebar"
@@ -138,8 +138,8 @@ export function AdminLayout({
       </aside>
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-gold-royal/30 bg-white px-4 py-3.5 shadow-xs sm:px-6">
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
+        <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-gold-royal/30 bg-white/95 px-4 py-3.5 shadow-xs backdrop-blur-sm sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

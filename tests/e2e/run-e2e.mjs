@@ -276,6 +276,23 @@ async function runE2E() {
       fullPage: true,
     });
 
+    // Verify admin sidebar & top navbar stay fixed while scrolling
+    await page.evaluate(() => window.scrollTo(0, 500));
+    await page.waitForTimeout(150);
+    const adminFixedCheck = await page.evaluate(() => {
+      const aside = document.querySelector('aside[aria-label="Admin Navigation Sidebar"]');
+      const hdr = document.querySelector('header');
+      return {
+        scrollY: window.scrollY,
+        asideTop: aside ? Math.round(aside.getBoundingClientRect().top) : -1,
+        headerTop: hdr ? Math.round(hdr.getBoundingClientRect().top) : -1,
+      };
+    });
+    assert.ok(adminFixedCheck.scrollY > 0, 'Admin dashboard page must scroll');
+    assert.equal(adminFixedCheck.asideTop, 0, 'Admin sidebar must remain fixed at top=0 on scroll');
+    assert.equal(adminFixedCheck.headerTop, 0, 'Admin header bar must remain fixed at top=0 on scroll');
+    await page.evaluate(() => window.scrollTo(0, 0));
+
     // Registration Management + Attendance + Exports
     await page.getByRole('link', { name: 'Registrations', exact: true }).click();
     await page.waitForURL('**/admin/registrations');
