@@ -39,7 +39,7 @@ function createApp(getEnv, { isTest = false, clientDistDir = null } = {}) {
 
   const allowedOrigins = envConfig.clientUrl
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   app.use(

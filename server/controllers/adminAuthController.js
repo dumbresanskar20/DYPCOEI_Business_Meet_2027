@@ -68,7 +68,7 @@ function createAdminAuthController(getEnv) {
       await admin.save();
 
       const { token, csrfToken, maxAgeMs } = signAdminSession(admin, envConfig);
-      res.cookie(ADMIN_COOKIE_NAME, token, getCookieOptions(envConfig, maxAgeMs));
+      res.cookie(ADMIN_COOKIE_NAME, token, getCookieOptions(envConfig, maxAgeMs, req));
 
       await recordAuditLog({
         action: 'ADMIN_LOGIN',
@@ -97,12 +97,7 @@ function createAdminAuthController(getEnv) {
   async function logout(req, res, next) {
     try {
       const envConfig = getEnv();
-      res.clearCookie(ADMIN_COOKIE_NAME, {
-        httpOnly: true,
-        secure: envConfig.isProduction,
-        sameSite: 'lax',
-        path: '/',
-      });
+      res.clearCookie(ADMIN_COOKIE_NAME, getCookieOptions(envConfig, undefined, req));
 
       if (req.admin) {
         await recordAuditLog({

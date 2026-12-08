@@ -18,6 +18,7 @@ server/.env.*
 client/dist/
 dist/
 build/
+*.tsbuildinfo
 
 # Logs and caches
 *.log

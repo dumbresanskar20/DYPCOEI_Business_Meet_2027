@@ -4,6 +4,7 @@ import bcrypt from 'bcrypt';
 import ExcelJS from 'exceljs';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 
+import { getCookieOptions } from '../middleware/auth';
 import { connectDatabase, disconnectDatabase } from '../config/db';
 import createApp from '../app';
 import Admin from '../models/Admin';
@@ -300,5 +301,35 @@ describe('Business Meetup 2027 Backend API', () => {
 
     const afterLogout = await agent.get('/api/admin/me');
     expect(afterLogout.status).toBe(401);
+  });
+
+  it('normalizes trailing slashes in CLIENT_URL CORS allowlist and uses SameSite=None for cross-site HTTPS cookies', async () => {
+    const prodApp = createApp(
+      () => ({
+        ...TEST_ENV,
+        isProduction: true,
+        clientUrl: 'https://dypcoeibusinessmeet2027-client.vercel.app/',
+      }),
+      { isTest: true }
+    );
+
+    const corsRes = await request(prodApp)
+      .get('/api/health')
+      .set('Origin', 'https://dypcoeibusinessmeet2027-client.vercel.app');
+    expect(corsRes.status).toBe(200);
+    expect(corsRes.headers['access-control-allow-origin']).toBe(
+      'https://dypcoeibusinessmeet2027-client.vercel.app'
+    );
+
+    const fakeReq = {
+      get: (header) => {
+        if (header === 'origin') return 'https://dypcoeibusinessmeet2027-client.vercel.app';
+        if (header === 'host') return 'dypcoei-business-meet-2027.onrender.com';
+        return undefined;
+      },
+    };
+    const crossSiteOpts = getCookieOptions({ isProduction: true }, 3600000, fakeReq);
+    expect(crossSiteOpts.sameSite).toBe('none');
+    expect(crossSiteOpts.secure).toBe(true);
   });
 });

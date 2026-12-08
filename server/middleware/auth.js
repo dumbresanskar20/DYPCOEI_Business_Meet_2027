@@ -9,13 +9,26 @@ function computeCsrfToken(jti, secret) {
   return crypto.createHmac('sha256', secret).update(`csrf:${jti}`).digest('hex');
 }
 
-function getCookieOptions(envConfig, maxAgeMs) {
+function isCrossOriginHttpsRequest(req) {
+  const origin = req?.get?.('origin');
+  if (!origin || !origin.startsWith('https://')) return false;
+  try {
+    const originHost = new URL(origin).host;
+    const reqHost = req.get('x-forwarded-host') || req.get('host');
+    return Boolean(originHost && reqHost && originHost !== reqHost);
+  } catch {
+    return false;
+  }
+}
+
+function getCookieOptions(envConfig, maxAgeMs, req) {
+  const crossSite = envConfig.isProduction && isCrossOriginHttpsRequest(req);
   return {
     httpOnly: true,
-    secure: envConfig.isProduction,
-    sameSite: envConfig.isProduction ? 'lax' : 'lax',
+    secure: envConfig.isProduction || crossSite,
+    sameSite: crossSite ? 'none' : 'lax',
     path: '/',
-    maxAge: maxAgeMs,
+    ...(typeof maxAgeMs === 'number' ? { maxAge: maxAgeMs } : {}),
   };
 }
 
