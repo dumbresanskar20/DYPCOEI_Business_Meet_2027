@@ -143,10 +143,8 @@ function validateParticipantFields(rawBody, { requirePresetCategory = true } = {
     fieldErrors.companyWebsite = website.error;
   }
 
-  if (!d.businessAddress || d.businessAddress.length < 5) {
-    fieldErrors.businessAddress = 'Please enter a complete business address (at least 5 characters).';
-  } else if (d.businessAddress.length > 500) {
-    fieldErrors.businessAddress = 'Business address cannot exceed 500 characters.';
+  if (!d.businessAddress) {
+    fieldErrors.businessAddress = 'Business address is required.';
   }
 
   if (Object.keys(fieldErrors).length > 0) {

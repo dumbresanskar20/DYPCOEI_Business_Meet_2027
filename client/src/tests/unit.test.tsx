@@ -51,7 +51,7 @@ describe('Business Meetup 2027 Frontend Unit Tests', () => {
       businessCategory: 'Manufacturing',
       customBusinessCategory: '',
       companyWebsite: 'sharmaprecision.in',
-      businessAddress: 'Plot 14, Chakan MIDC, Pune 410501',
+      businessAddress: 'Pune',
       privacyConsent: true,
       futureCommunicationConsent: false,
     });

@@ -127,6 +127,7 @@ function createPublicController(getEnv) {
         confirmation: {
           registrationId: registration.registrationId,
           fullName: registration.fullName,
+          designation: registration.designation,
           businessName: registration.businessName,
           eventName: eventInfo.eventName,
           displayDate: eventInfo.displayDate,

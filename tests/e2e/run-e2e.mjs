@@ -216,6 +216,7 @@ async function runE2E() {
 
     const regIdText = await page.textContent('[data-testid="confirmed-registration-id"]');
     assert.equal(regIdText?.trim(), 'BM2027-0001');
+    await page.waitForSelector('text=Managing Director');
 
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(100);

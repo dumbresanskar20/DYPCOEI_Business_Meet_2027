@@ -123,12 +123,14 @@ describe('Business Meetup 2027 Backend API', () => {
           businessCategory: 'Other',
           customBusinessCategory: 'Agri Robotics',
           companyWebsite: 'mybusiness.in',
+          businessAddress: `${'Plot 12, Industrial Sector, Pune. '.repeat(20)}End`,
           futureCommunicationConsent: false,
         })
       );
 
     expect(okRes.status).toBe(201);
     expect(okRes.body.confirmation.registrationId).toBe('BM2027-0001');
+    expect(okRes.body.confirmation.designation).toBe('Founder & CEO');
     expect(okRes.body.emailNotification.sent).toBe(false);
 
     const saved = await Registration.findOne({ registrationId: 'BM2027-0001' }).lean();

@@ -87,8 +87,7 @@ export const registrationFormSchema = z
     businessAddress: z
       .string()
       .trim()
-      .min(5, 'Please enter your complete business address.')
-      .max(500, 'Business address cannot exceed 500 characters.'),
+      .min(1, 'Business address is required.'),
     privacyConsent: z.boolean().refine((val) => val === true, {
       message: 'You must agree to the privacy policy to complete registration.',
     }),

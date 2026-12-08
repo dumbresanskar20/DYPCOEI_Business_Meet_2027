@@ -90,7 +90,6 @@ const registrationSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Business address is required'],
       trim: true,
-      maxlength: [500, 'Business address cannot exceed 500 characters'],
     },
     privacyConsent: {
       type: Boolean,

@@ -49,6 +49,7 @@ export interface RegistrationPayload {
 export interface RegistrationConfirmationData {
   registrationId: string;
   fullName: string;
+  designation: string;
   businessName: string;
   eventName: string;
   displayDate: string;

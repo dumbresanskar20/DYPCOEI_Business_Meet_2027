@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
+  Briefcase,
   CheckCircle2,
   Printer,
   FileDown,
@@ -82,6 +83,16 @@ export function RegistrationConfirmation({
             </div>
 
             <div className="flex items-start gap-3">
+              <Briefcase className="mt-0.5 h-4 w-4 shrink-0 text-gold-royal" aria-hidden="true" />
+              <div>
+                <dt className="text-xs font-medium text-slate-500 uppercase">Designation</dt>
+                <dd className="mt-0.5 text-sm font-bold text-navy-primary">
+                  {confirmation.designation}
+                </dd>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3">
               <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-royal" aria-hidden="true" />
               <div>
                 <dt className="text-xs font-medium text-slate-500 uppercase">Business Name</dt>
@@ -121,7 +132,7 @@ export function RegistrationConfirmation({
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
+            <div className="flex items-start gap-3 sm:col-span-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-royal" aria-hidden="true" />
               <div>
                 <dt className="text-xs font-medium text-slate-500 uppercase">Venue</dt>
