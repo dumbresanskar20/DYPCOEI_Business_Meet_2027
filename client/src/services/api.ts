@@ -55,6 +55,7 @@ export interface RegistrationConfirmationData {
   displayDate: string;
   displayTime: string;
   venue: string;
+  whatsappGroupUrl: string;
   createdAt: string;
 }
 

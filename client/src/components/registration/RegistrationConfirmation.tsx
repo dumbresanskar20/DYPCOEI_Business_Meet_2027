@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Briefcase,
@@ -12,12 +13,68 @@ import {
   User,
   Hash,
   MailCheck,
+  ExternalLink,
+  MessageCircle,
 } from 'lucide-react';
 import type { RegistrationConfirmationData } from '../../services/api';
 
 interface RegistrationConfirmationProps {
   confirmation: RegistrationConfirmationData;
   emailSent: boolean;
+}
+
+function WhatsAppInvitation({ url }: { url: string }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    return () => dialog?.close();
+  }, []);
+
+  return (
+    <div className="no-print mt-4 text-center">
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="invitation-title"
+        aria-describedby="invitation-message"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border-t-4 border-gold-royal bg-white p-6 text-navy-primary shadow-2xl backdrop:bg-navy-dark/70 sm:p-8"
+      >
+        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-700" aria-hidden="true" />
+        <h3 id="invitation-title" className="mt-4 font-display text-xl font-bold">
+          Registration successful
+        </h3>
+        <p id="invitation-message" className="mt-2 text-sm leading-relaxed text-slate-700">
+          Please join the WhatsApp group for further details about Business Meetup 2027.
+        </p>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 flex items-center justify-center gap-2 rounded-lg bg-emerald-700 px-3 py-3 text-sm font-semibold text-white hover:bg-emerald-800"
+        >
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          Join WhatsApp Group
+          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+        <p className="mt-3 select-all break-all text-xs leading-relaxed text-slate-600">{url}</p>
+        <form method="dialog" className="mt-4">
+          <button className="rounded-md px-4 py-3 text-sm font-semibold hover:bg-slate-100">
+            View Confirmation
+          </button>
+        </form>
+      </dialog>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-800 underline underline-offset-4"
+      >
+        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+        Join WhatsApp Group
+      </a>
+    </div>
+  );
 }
 
 export function RegistrationConfirmation({
@@ -62,6 +119,8 @@ export function RegistrationConfirmation({
             Thank you for registering for Business Meetup 2027. We look forward to welcoming you to
             an exciting day of networking, collaboration and business opportunities.
           </p>
+
+          {confirmation.whatsappGroupUrl && <WhatsAppInvitation url={confirmation.whatsappGroupUrl} />}
 
           {emailSent && (
             <div className="mt-4 flex items-center justify-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-800">

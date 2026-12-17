@@ -185,6 +185,8 @@ async function runE2E() {
     // Trigger empty submit to verify required validation messages
     await page.getByRole('button', { name: /CONFIRM REGISTRATION/i }).click();
     await page.waitForSelector('text=Full name must be at least 2 characters.');
+    const groupLinks = page.locator('a[href^="https://chat.whatsapp.com/"]');
+    assert.equal(await groupLinks.count(), 0);
 
     // Fill all 11 participant fields + WhatsApp auto-copy + Other category
     await page.fill('#fullName', 'Rohan Kulkarni');
@@ -213,6 +215,21 @@ async function runE2E() {
 
     await page.getByRole('button', { name: /CONFIRM REGISTRATION/i }).click();
     await page.waitForSelector('[data-testid="confirmed-registration-id"]');
+
+    const invitation = page.getByRole('dialog', { name: /registration successful/i });
+    await invitation.waitFor();
+    assert.match(await invitation.innerText(), /Please join the WhatsApp group for further details/);
+    const joinLink = invitation.getByRole('link', { name: 'Join WhatsApp Group' });
+    const inviteUrl = await joinLink.getAttribute('href');
+    assert.ok(inviteUrl?.startsWith('https://chat.whatsapp.com/'));
+    assert.equal(await joinLink.getAttribute('target'), '_blank');
+    assert.ok(await invitation.getByText(inviteUrl, { exact: true }).isVisible());
+    await page.setViewportSize({ width: 360, height: 640 });
+    assert.ok(await invitation.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await invitation.getByRole('button', { name: 'View Confirmation' }).click();
+    await invitation.waitFor({ state: 'hidden' });
+    assert.equal(await page.getByRole('link', { name: 'Join WhatsApp Group' }).getAttribute('href'), inviteUrl);
+    await page.setViewportSize({ width: 1440, height: 900 });
 
     const regIdText = await page.textContent('[data-testid="confirmed-registration-id"]');
     assert.equal(regIdText?.trim(), 'BM2027-0001');
@@ -250,6 +267,7 @@ async function runE2E() {
     await page.check('#privacyConsent');
     await page.getByRole('button', { name: /CONFIRM REGISTRATION/i }).click();
     await page.waitForSelector('text=already exists');
+    assert.equal(await groupLinks.count(), 0);
 
     // Verify Admin Login & Dashboard
     await page.goto(`${baseUrl}/admin`, { waitUntil: 'networkidle' });

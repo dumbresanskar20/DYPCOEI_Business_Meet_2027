@@ -133,6 +133,7 @@ function createPublicController(getEnv) {
           displayDate: eventInfo.displayDate,
           displayTime: eventInfo.displayTime,
           venue: eventInfo.venue,
+          whatsappGroupUrl: 'https://chat.whatsapp.com/Ls4soffWnrIBkeoGjagm2z?s=cl&p=a&iam=2',
           createdAt: registration.createdAt,
         },
         emailNotification: {
